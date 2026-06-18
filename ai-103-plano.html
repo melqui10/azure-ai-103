@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-103 · Plano de Estudo — Azure AI Apps & Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E141A;
+    --surface:#151D25;
+    --surface-2:#1B2832;
+    --line:rgba(231,237,243,.10);
+    --line-strong:rgba(231,237,243,.18);
+    --text:#E7EEF4;
+    --muted:#8696A4;
+    --muted-2:#5E6E7B;
+    --amber:#F0A23C;
+    --amber-deep:#C77E22;
+    --amber-glow:rgba(240,162,60,.16);
+    --cyan:#6BBBCD;
+    --cyan-deep:#3E8696;
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--amber-glow);color:#fff}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:500}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,20,26,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  .brand{font-family:var(--mono);font-weight:600;font-size:.9rem;letter-spacing:.04em;white-space:nowrap}
+  .brand b{color:var(--amber)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;
+    color:var(--muted);padding:6px 10px;border-radius:6px;transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--surface)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(900px 400px at 78% -10%,var(--amber-glow),transparent 60%),
+      linear-gradient(180deg,#10171E,var(--ink));
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 70%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:center}
+  @media(max-width:840px){.hero-inner{grid-template-columns:1fr;gap:36px}}
+  .callsign{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .callsign .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(2.5rem,6vw,4.4rem);line-height:.98;letter-spacing:-.02em;
+  }
+  h1 .code{display:block;color:var(--amber);font-size:clamp(1rem,2.4vw,1.4rem);letter-spacing:.1em;font-weight:500;margin-bottom:14px;font-family:var(--mono)}
+  .hero-sub{color:var(--muted);font-size:1.06rem;max-width:46ch;margin-top:22px}
+  .hero-sub b{color:var(--text);font-weight:500}
+
+  /* GAUGE */
+  .console{
+    background:linear-gradient(160deg,var(--surface),#11181F);
+    border:1px solid var(--line-strong);
+    border-radius:16px;padding:26px 24px;
+  }
+  .gauge-wrap{display:flex;align-items:center;gap:22px}
+  .gauge{position:relative;width:128px;height:128px;flex-shrink:0}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .track{fill:none;stroke:var(--surface-2);stroke-width:10}
+  .gauge .fill{fill:none;stroke:var(--amber);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 6px var(--amber-glow))}
+  .gauge-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge-val .num{font-family:var(--mono);font-size:1.9rem;font-weight:600;line-height:1}
+  .gauge-val .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  .gauge-meta{font-size:.82rem;color:var(--muted)}
+  .gauge-meta b{color:var(--text);display:block;font-family:var(--mono);font-size:1rem;margin-bottom:2px}
+  .reset-btn{margin-top:14px;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted-2);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;transition:.2s}
+  .reset-btn:hover{color:var(--text);border-color:var(--line-strong)}
+
+  /* INSTRUMENT READOUTS */
+  .readouts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:40px}
+  @media(max-width:680px){.readouts{grid-template-columns:repeat(2,1fr)}}
+  .readout{background:var(--surface);padding:16px 18px}
+  .readout .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .readout .v{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-top:6px}
+  .readout .v small{font-size:.7rem;color:var(--muted);font-weight:400;font-family:var(--body)}
+
+  /* SECTION */
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:40px}
+  .sec-head .eyebrow{margin-bottom:14px;display:block}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.01em;line-height:1.05}
+  .sec-head p{color:var(--muted);max-width:62ch;margin-top:16px;font-size:1rem}
+
+  /* MARKET */
+  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.market-grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h3{font-family:var(--display);font-size:1.12rem;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h3 .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--cyan);border:1px solid var(--cyan-deep);border-radius:5px;padding:2px 7px;text-transform:uppercase}
+  .stat-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .stat-row:last-child{border-bottom:none}
+  .stat-row .label{font-size:.9rem;color:var(--muted)}
+  .stat-row .num{font-family:var(--mono);font-weight:600;color:var(--text);font-size:1rem;white-space:nowrap;padding-left:14px}
+  .num.amber{color:var(--amber)}
+
+  .fit{margin-top:20px;background:linear-gradient(150deg,rgba(240,162,60,.07),transparent);border:1px solid var(--amber-deep);border-radius:14px;padding:24px 26px}
+  .fit h3{font-family:var(--display);font-size:1.18rem;color:var(--amber);margin-bottom:12px}
+  .fit p{color:var(--text);font-size:.97rem;margin-bottom:10px}
+  .fit p:last-child{margin-bottom:0}
+  .fit .lead{color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-family:var(--mono);font-size:.72rem;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:20px;padding:5px 12px;color:var(--muted)}
+  .chip.on{color:var(--text);border-color:var(--amber-deep)}
+
+  /* DOMAINS */
+  .domain{display:grid;grid-template-columns:74px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .domain:last-child{border-bottom:none}
+  @media(max-width:600px){.domain{grid-template-columns:1fr;gap:14px}}
+  .domain .dcode{font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--amber)}
+  .domain .dcode small{display:block;font-size:.62rem;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+  .domain h3{font-family:var(--display);font-size:1.22rem;font-weight:600;margin-bottom:4px}
+  .weightbar{height:7px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin:14px 0 16px;max-width:340px}
+  .weightbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber-deep),var(--amber));border-radius:4px}
+  .weight-label{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-bottom:14px}
+  .weight-label b{color:var(--amber)}
+  .domain ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+  @media(max-width:600px){.domain ul{grid-template-columns:1fr}}
+  .domain li{font-size:.88rem;color:var(--muted);padding-left:16px;position:relative}
+  .domain li::before{content:"›";position:absolute;left:0;color:var(--cyan);font-family:var(--mono)}
+
+  /* PLAN */
+  .week{
+    display:grid;grid-template-columns:88px 1fr;gap:0;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;
+    background:var(--surface);transition:border-color .25s;
+  }
+  .week.done{border-color:var(--amber-deep)}
+  @media(max-width:600px){.week{grid-template-columns:1fr}}
+  .week-rail{
+    background:linear-gradient(170deg,var(--surface-2),#141C24);
+    padding:22px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-right:1px solid var(--line);position:relative;
+  }
+  @media(max-width:600px){.week-rail{flex-direction:row;gap:12px;border-right:none;border-bottom:1px solid var(--line);justify-content:flex-start}}
+  .week-rail .wn{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--muted)}
+  .week-rail .wnum{font-family:var(--display);font-size:2.1rem;font-weight:700;line-height:1}
+  .week.done .wnum{color:var(--amber)}
+  .week-body{padding:22px 24px}
+  .week-body .focus{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .week-body h3{font-family:var(--display);font-size:1.16rem;font-weight:600;margin-bottom:6px}
+  .week-body .dom-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .dtag{font-family:var(--mono);font-size:.62rem;color:var(--muted);border:1px solid var(--line-strong);border-radius:5px;padding:2px 7px}
+  .dtag.proj{color:var(--amber);border-color:var(--amber-deep)}
+  .tasks{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .18s}
+  .task:hover{background:var(--surface-2)}
+  .task input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.6px solid var(--muted-2);border-radius:5px;flex-shrink:0;margin-top:2px;cursor:pointer;position:relative;transition:.18s}
+  .task input:checked{background:var(--amber);border-color:var(--amber)}
+  .task input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #10171E;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .task span{font-size:.9rem;color:var(--text);transition:.18s}
+  .task input:checked + span{color:var(--muted-2);text-decoration:line-through}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+  .pcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .pcard.bonus{background:linear-gradient(160deg,rgba(107,187,205,.05),var(--surface))}
+  .pcard .pn{font-family:var(--mono);font-size:.72rem;color:var(--amber);letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .pcard .pn .badge{color:var(--cyan);border:1px solid var(--cyan-deep);border-radius:5px;padding:1px 7px;font-size:.6rem}
+  .pcard h3{font-family:var(--display);font-size:1.14rem;font-weight:600;margin-bottom:10px;line-height:1.2}
+  .pcard p{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .pcard .why{font-size:.86rem;color:var(--text);border-left:2px solid var(--amber-deep);padding-left:12px;margin:6px 0 16px}
+  .pcard .stack{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+  .pcard .stack span{font-family:var(--mono);font-size:.66rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+
+  /* RESOURCES */
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:680px){.res-grid{grid-template-columns:1fr}}
+  .res{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px 18px;transition:border-color .2s,background .2s}
+  .res:hover{border-color:var(--amber-deep);background:var(--surface-2)}
+  .res .arrow{font-family:var(--mono);color:var(--amber);margin-left:auto}
+  .res .rk{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+  .res .rt{font-size:.94rem;font-weight:500}
+
+  .note{font-size:.82rem;color:var(--muted-2);font-family:var(--mono);line-height:1.7;margin-top:24px;padding:16px 18px;border:1px dashed var(--line-strong);border-radius:11px}
+  .note b{color:var(--muted)}
+
+  footer{padding:44px 0 60px;text-align:center}
+  footer p{font-family:var(--mono);font-size:.74rem;color:var(--muted-2);letter-spacing:.04em}
+  footer .sig{color:var(--amber)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">// <b>AI-103</b> ::plano</div>
+    <div class="nav-links">
+      <a href="#mercado">Mercado</a>
+      <a href="#dominios">Domínios</a>
+      <a href="#plano">Plano · 10 semanas</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#recursos">Recursos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="callsign"><span class="dot"></span>MISSION · AZURE AI ENGINEER → APPS &amp; AGENTS</div>
+      <h1><span class="code">AI-103 · DEVELOPING AI APPS AND AGENTS ON AZURE</span>Da infraestrutura<br>aos agentes.</h1>
+      <p class="hero-sub">Plano de preparação para a certificação <b>Azure AI Apps and Agents Developer Associate</b>, desenhado para quem já domina infraestrutura Azure e está construindo a camada de IA aplicada por cima. Estrutura, pesos e tópicos extraídos do <b>guia oficial da Microsoft Learn</b>.</p>
+    </div>
+    <div class="console">
+      <div class="gauge-wrap">
+        <div class="gauge">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle class="track" cx="64" cy="64" r="56"></circle>
+            <circle class="fill" id="gaugeFill" cx="64" cy="64" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+          </svg>
+          <div class="gauge-val">
+            <span class="num" id="gaugePct">0%</span>
+            <span class="lbl">Prontidão</span>
+          </div>
+        </div>
+        <div class="gauge-meta">
+          <b id="gaugeCount">0 / 0</b>
+          tarefas concluídas no plano de estudo
+          <br><button class="reset-btn" id="resetBtn">⟲ zerar progresso</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="readouts">
+      <div class="readout"><div class="k">Duração</div><div class="v">120 <small>min</small></div></div>
+      <div class="readout"><div class="k">Nota de corte</div><div class="v">700</div></div>
+      <div class="readout"><div class="k">Base técnica</div><div class="v">Python <small>+ Foundry</small></div></div>
+      <div class="readout"><div class="k">Status</div><div class="v">Beta</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- MERCADO -->
+<section id="mercado">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 · Pesquisa de mercado</span>
+      <h2>Onde o seu perfil se encaixa</h2>
+      <p>A vantagem aqui não é virar mais um "AI engineer" de bootcamp. É combinar anos de infraestrutura Azure com IA aplicada — uma das combinações mais escassas e bem pagas do mercado em 2026.</p>
+    </div>
+
+    <div class="market-grid">
+      <div class="card">
+        <h3>Brasil <span class="tag">local</span></h3>
+        <div class="stat-row"><span class="label">Engenheiro de IA — ranking 2026 (LinkedIn)</span><span class="num amber">#1 mais promissor</span></div>
+        <div class="stat-row"><span class="label">Crescimento projetado/ano (ML &amp; IA)</span><span class="num">~30%</span></div>
+        <div class="stat-row"><span class="label">Eng. de IA pleno (mensal)</span><span class="num">R$ 12–20 mil</span></div>
+        <div class="stat-row"><span class="label">Eng. de IA sênior (mensal)</span><span class="num">R$ 30 mil +</span></div>
+        <div class="stat-row"><span class="label">Faixa em São Paulo (Robert Half)</span><span class="num">R$ 19,5–27,1 mil</span></div>
+      </div>
+      <div class="card">
+        <h3>Global <span class="tag">tendência</span></h3>
+        <div class="stat-row"><span class="label">Vagas de IA que exigem Python</span><span class="num">71%</span></div>
+        <div class="stat-row"><span class="label">Azure entre as vagas de IA</span><span class="num">~26–33%</span></div>
+        <div class="stat-row"><span class="label">Prêmio salarial — cert. Azure AI</span><span class="num amber">+10–15%</span></div>
+        <div class="stat-row"><span class="label">Skills mais quentes</span><span class="num">RAG · Agentes</span></div>
+        <div class="stat-row"><span class="label">Cargos em alta de infra+IA</span><span class="num">AI Platform · LLMOps</span></div>
+      </div>
+    </div>
+
+    <div class="fit">
+      <h3>Leitura honesta do seu caso</h3>
+      <p class="lead">O mercado reporta dois sinais que jogam exatamente a seu favor. Primeiro: <b>certificação pesa mais para quem transita de uma área adjacente</b> para IA — que é precisamente a sua situação (infra Azure → IA aplicada). Segundo: <b>"engenheiros que entendem de infraestrutura de IA estão em demanda mais alta do que nunca"</b> — todo mundo quer botar IA em produção e quase ninguém sabe operar isso com segurança, custo e governança.</p>
+      <p>Ou seja: você não entra como júnior tentando provar que sabe IA. Você entra carregando o ativo difícil (Azure, redes, segurança, o Architect Expert) e adicionando o ativo aprendível (RAG, agentes, avaliação). A trilha do AI-103 é o caminho mais curto para validar isso — e o domínio mais "infra" do exame é onde você larga na frente dos demais candidatos.</p>
+      <p style="color:var(--muted);font-size:.9rem">O que ainda precisa virar rotina, além do exame:</p>
+      <div class="chips">
+        <span class="chip on">Azure / Foundry ✓ você já tem</span>
+        <span class="chip on">Segurança &amp; IaC ✓ você já tem</span>
+        <span class="chip">Python aplicado (além de script)</span>
+        <span class="chip">RAG + busca vetorial/híbrida</span>
+        <span class="chip">Agentes + function calling</span>
+        <span class="chip">Avaliação &amp; observabilidade de LLM</span>
+        <span class="chip">Prompt engineering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMINIOS -->
+<section id="dominios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">02 · Estrutura oficial do exame</span>
+      <h2>Os 5 domínios avaliados</h2>
+      <p>Habilidades medidas conforme o guia de estudo oficial da Microsoft Learn (skills outline do AI-103). Os pesos abaixo refletem a versão publicada do guia — por ser exame em beta, confirme sempre na página oficial antes de agendar.</p>
+    </div>
+
+    <div class="domain">
+      <div class="dcode">D1<small>25–30%</small></div>
+      <div>
+        <h3>Planejar e gerenciar uma solução de IA no Azure</h3>
+        <div class="weightbar"><i style="width:30%"></i></div>
+        <div class="weight-label">Peso: <b>25–30%</b> — seu território. Boa parte é infra, segurança e governança.</div>
+        <ul>
+          <li>Selecionar e planejar recursos no Microsoft Foundry</li>
+          <li>Escolher o modelo certo (LLM, SLM, multimodal, Foundry Tools)</li>
+          <li>Desenhar a infraestrutura Azure para apps e agentes</li>
+          <li>Segurança: managed identity, rede privada, credenciais keyless, RBAC</li>
+          <li>Safety filters, guardrails, detecção de risco e moderação de conteúdo</li>
+          <li>Instrumentação de IA responsável: evaluators, safety evals, explicabilidade</li>
+          <li>Auditoria: trace logging, metadados de proveniência, fluxos de aprovação</li>
+          <li>Governar agentes: modos de supervisão, restrições, controle de acesso a ferramentas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div class="dcode">D2<small>30–35%</small></div>
+      <div>
+        <h3>Implementar soluções de IA generativa e agêntica</h3>
+        <div class="weightbar"><i style="width:35%"></i></div>
+        <div class="weight-label">Peso: <b>30–35%</b> — o maior domínio. Onde mora a maior parte do esforço novo.</div>
+        <ul>
+          <li>Implementar RAG (retrieval-augmented generation) numa aplicação</li>
+          <li>Desenhar workflows, fluxos com ferramentas e raciocínio multi-step</li>
+          <li>Agentes: function calling, memória, integração de conhecimento</li>
+          <li>Grounding e citações para respostas confiáveis</li>
+          <li>Implantar e consumir LLMs, SLMs, modelos de código e multimodais</li>
+          <li>Avaliar modelos e apps: fabricações, relevância, qualidade e segurança</li>
+          <li>Prompt engineering aplicado ao domínio</li>
+          <li>Fluxos de aprovação humana (human-in-the-loop)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div class="dcode">D3<small>10–15%</small></div>
+      <div>
+        <h3>Implementar soluções de visão computacional</h3>
+        <div class="weightbar"><i style="width:15%"></i></div>
+        <div class="weight-label">Peso: <b>10–15%</b></div>
+        <ul>
+          <li>Análise de imagem e marcação de conteúdo visual</li>
+          <li>OCR — leitura de texto em imagens</li>
+          <li>Processamento de vídeo</li>
+          <li>Pipelines multimodais que combinam visão com texto</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div class="dcode">D4<small>10–15%</small></div>
+      <div>
+        <h3>Implementar soluções de análise de texto</h3>
+        <div class="weightbar"><i style="width:15%"></i></div>
+        <div class="weight-label">Peso: <b>10–15%</b></div>
+        <ul>
+          <li>Sentimento, entidades e classificação de linguagem</li>
+          <li>Tradução com Azure Translator (Foundry Tools) ou fluxos via LLM</li>
+          <li>Customizar saídas do modelo (sumarização de compliance, extração de domínio)</li>
+          <li>Speech-to-text e text-to-speech para interações agênticas</li>
+          <li>Fala como modalidade do agente, incluindo modelos de fala customizados</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div class="dcode">D5<small>10–15%</small></div>
+      <div>
+        <h3>Implementar soluções de extração de informação</h3>
+        <div class="weightbar"><i style="width:15%"></i></div>
+        <div class="weight-label">Peso: <b>10–15%</b></div>
+        <ul>
+          <li>Document Intelligence — extração de campos e layout</li>
+          <li>Pipelines multimodais: OCR + análise de layout + extração de campos</li>
+          <li>Content Understanding: representações limpas e grounded para RAG/agentes</li>
+          <li>Analyzers para saídas estruturadas ou em markdown</li>
+          <li>Scores de confiança e fluxos de validação</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO -->
+<section id="plano">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">03 · Cronograma</span>
+      <h2>Plano de 10 semanas</h2>
+      <p>Sequenciado para o seu ponto de partida: primeiro fechamos o gap de desenvolvimento (Python + GenAI), depois atacamos seu domínio forte (D1, infra) para ganhar tração rápida, e só então o domínio mais pesado (D2). Marque as tarefas — o progresso fica salvo neste navegador e alimenta o medidor de prontidão lá em cima.</p>
+    </div>
+    <div id="plan"></div>
+    <div class="note">
+      <b>Sobre o ritmo:</b> o guia da Microsoft sugere ~6–8 semanas para quem já tem fundamentos + Python, e 10–12 para quem é novo em desenvolvimento Azure. Como sua base é infra (forte) e o lado dev é o que está em construção, 10 semanas é a estimativa honesta — comprima as semanas 3–4 se o D1 fluir, já que é seu território.<br><br>
+      <b>Persistência do progresso:</b> as marcações ficam salvas via localStorage, ou seja, por navegador/dispositivo. Como você já trabalha com a stack Cloudflare, dá para evoluir isso depois com Workers + D1/KV para sincronizar o progresso entre seus dispositivos.
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">04 · Mão na massa</span>
+      <h2>7 projetos para fixar (5 núcleo + 2 bônus)</h2>
+      <p>Cada projeto mapeia para domínios do exame e vira peça de portfólio no GitHub. A ordem segue o cronograma. O Projeto 03 é o seu diferencial: ninguém que vem de "curso de IA" entrega infra de IA segura como você consegue.</p>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+    <div class="note">
+      <b>Regra de ouro do portfólio:</b> para cada projeto, escreva um README com o problema, a arquitetura (diagrama), as decisões de segurança/custo e uma linha de impacto mensurável. No mercado sênior, resultado demonstrável pesa mais que a sigla — e o seu repositório é o que transforma "fiz a prova" em "sei operar isso em produção".
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">05 · Fontes oficiais</span>
+      <h2>Recursos para usar direto</h2>
+      <p>Comece e termine sempre pela documentação oficial — especialmente por ser um exame em beta, em que objetivos e idioma podem mudar.</p>
+    </div>
+    <div class="res-grid">
+      <a class="res" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" target="_blank" rel="noopener">
+        <div><div class="rk">Microsoft Learn</div><div class="rt">Página da certificação (AI-103)</div></div><span class="arrow">↗</span>
+      </a>
+      <a class="res" href="https://aka.ms/AI103-StudyGuide" target="_blank" rel="noopener">
+        <div><div class="rk">Microsoft Learn</div><div class="rt">Guia de estudo oficial — skills outline</div></div><span class="arrow">↗</span>
+      </a>
+      <a class="res" href="https://learn.microsoft.com/en-us/training/courses/ai-103t00" target="_blank" rel="noopener">
+        <div><div class="rk">Treinamento</div><div class="rt">Curso AI-103T00 — Develop AI apps and agents</div></div><span class="arrow">↗</span>
+      </a>
+      <a class="res" href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" rel="noopener">
+        <div><div class="rk">Docs</div><div class="rt">Microsoft Foundry — documentação</div></div><span class="arrow">↗</span>
+      </a>
+      <a class="res" href="https://go.microsoft.com/fwlink/?linkid=2226877" target="_blank" rel="noopener">
+        <div><div class="rk">Microsoft Learn</div><div class="rt">Exam sandbox — experimente o formato</div></div><span class="arrow">↗</span>
+      </a>
+      <a class="res" href="https://learn.microsoft.com/en-us/azure/search/" target="_blank" rel="noopener">
+        <div><div class="rk">Docs</div><div class="rt">Azure AI Search — busca vetorial e híbrida</div></div><span class="arrow">↗</span>
+      </a>
+    </div>
+    <div class="note">
+      <b>Idioma do exame:</b> na fase beta, o AI-103 é oferecido apenas em <b>inglês</b> (o AI-102 anterior tinha Português-BR). Material e laboratórios oficiais usam Python como linguagem principal. <b>Custo:</b> exames beta costumam sair com desconto sobre o preço cheio de associate; confirme valor e disponibilidade na hora de agendar pelo Pearson VUE.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Estrutura e pesos do exame conforme o guia oficial da Microsoft Learn · Dados de mercado: Robert Half, Exame, LinkedIn, 365 Data Science (2026)</p>
+    <p style="margin-top:8px">construído para <span class="sig">Melqui</span> · M&amp;M Tecnologia · pronto para o Cloudflare Pages</p>
+  </div>
+</footer>
+
+<script>
+// ---------- DADOS DO PLANO ----------
+const PLAN = [
+  { n:1, focus:"Fundamentos · fechar o gap dev", title:"Python aplicado + ambiente Foundry", tags:["Pré-requisito","D1"], tasks:[
+    "Python para IA: SDKs, chamadas REST, async e tratamento de erros",
+    "Criar projeto no Microsoft Foundry e conectar via SDK",
+    "Autenticação keyless com managed identity no ambiente local",
+    "Rodar o primeiro 'hello world' consumindo um modelo"
+  ]},
+  { n:2, focus:"Fundamentos · IA generativa", title:"GenAI essencial + deploy de modelos", tags:["D1","D2"], tasks:[
+    "Tipos de modelo: LLM, SLM, multimodal e Foundry Tools — quando usar cada um",
+    "Implantar e consumir um modelo no Foundry",
+    "Prompt engineering: system prompts, few-shot, controle de saída",
+    "Construir um app generativo simples ponta a ponta"
+  ]},
+  { n:3, focus:"D1 · sua força (1/2)", title:"Planejar e desenhar a infraestrutura de IA", tags:["D1","Projeto 03"], tasks:[
+    "Selecionar e dimensionar recursos no Foundry",
+    "Desenhar a arquitetura Azure para apps e agentes",
+    "Rede privada: private endpoints e isolamento de VNet",
+    "RBAC e credenciais keyless aplicadas à solução",
+    "▶ Iniciar Projeto 03 — Infra-as-Code segura para IA"
+  ]},
+  { n:4, focus:"D1 · sua força (2/2)", title:"Segurança, governança e observabilidade", tags:["D1","Projeto 06"], tasks:[
+    "Safety filters, guardrails e moderação de conteúdo",
+    "Trace logging e metadados de proveniência",
+    "Governança de agentes: oversight, restrições, tool-access",
+    "Monitoramento de custo e de uso de modelo",
+    "▶ Iniciar Projeto 06 — Camada de avaliação e observabilidade"
+  ]},
+  { n:5, focus:"D2 · o maior domínio (1/2)", title:"RAG, grounding e busca", tags:["D2","D1","Projeto 01"], tasks:[
+    "Azure AI Search: índices, busca vetorial e híbrida",
+    "Pipeline de RAG ponta a ponta numa aplicação",
+    "Grounding com citações e proveniência",
+    "Chunking, embeddings e estratégias de recuperação",
+    "▶ Iniciar Projeto 01 — RAG corporativo com citações"
+  ]},
+  { n:6, focus:"D2 · o maior domínio (2/2)", title:"Agentes, ferramentas e avaliação", tags:["D2","Projeto 02","Projeto 07"], tasks:[
+    "Agentes no Foundry: function calling e uso de ferramentas",
+    "Memória e fluxos de raciocínio multi-step",
+    "Human-in-the-loop e fluxos de aprovação",
+    "Avaliar apps: detecção de fabricações, relevância, qualidade, segurança",
+    "▶ Iniciar Projeto 02 — Agente multi-ferramenta + Projeto 07 (capstone)"
+  ]},
+  { n:7, focus:"D3 · visão computacional", title:"Imagem, OCR e multimodal", tags:["D3","Projeto 05"], tasks:[
+    "Análise de imagem e marcação de conteúdo",
+    "OCR e leitura de documentos visuais",
+    "Processamento de vídeo",
+    "▶ Avançar Projeto 05 — parte de visão"
+  ]},
+  { n:8, focus:"D4 · análise de texto e fala", title:"NLP, tradução e voz", tags:["D4","Projeto 05"], tasks:[
+    "Sentimento, entidades e classificação de linguagem",
+    "Tradução via Translator e via LLM",
+    "Customizar saídas: sumarização de compliance e extração de domínio",
+    "Speech-to-text e text-to-speech como modalidade de agente",
+    "▶ Concluir Projeto 05 — parte de fala"
+  ]},
+  { n:9, focus:"D5 · extração de informação", title:"Document Intelligence + Content Understanding", tags:["D5","Projeto 04"], tasks:[
+    "Document Intelligence: extração de campos e layout",
+    "Pipelines multimodais: OCR + layout + campos",
+    "Content Understanding: saídas grounded para RAG/agentes",
+    "Scores de confiança e validação",
+    "▶ Iniciar Projeto 04 — Pipeline de extração de documentos"
+  ]},
+  { n:10, focus:"Revisão · simulado · exame", title:"Consolidação e portfólio", tags:["Todos","Exame"], tasks:[
+    "Rodar o exam sandbox e a practice assessment (quando disponível)",
+    "Revisar domínios mais fracos (provável foco em D2)",
+    "Polir os READMEs e diagramas dos 7 repositórios no GitHub",
+    "Concluir o Projeto 07 (capstone) ponta a ponta",
+    "Agendar e fazer o exame AI-103 no Pearson VUE"
+  ]}
+];
+
+const PROJECTS = [
+  { n:"01", badge:"D2 · D1", title:"RAG corporativo com grounding e citações", bonus:false,
+    desc:"Um assistente que responde sobre uma base privada de documentos, com respostas fundamentadas e fontes citadas.",
+    why:"O padrão de IA mais cobrado no mercado e no exame. Domina busca vetorial/híbrida de uma vez.",
+    stack:["Azure AI Search","Azure OpenAI","Foundry","Python"] },
+  { n:"02", badge:"D2 · D1", title:"Agente multi-ferramenta com aprovação humana", bonus:false,
+    desc:"Agente que chama funções/APIs, mantém memória de contexto e exige aprovação antes de ações sensíveis.",
+    why:"Cobre o coração da parte 'agêntica' — function calling, memória e human-in-the-loop.",
+    stack:["Foundry Agent Service","Function calling","Python"] },
+  { n:"03", badge:"D1 · sua vantagem", title:"Infra-as-Code segura para workload de IA", bonus:false,
+    desc:"Bicep/Terraform provisionando Foundry + OpenAI com private endpoints, managed identity, keyless, RBAC, content safety e trace logging.",
+    why:"Seu diferencial brutal. É engenharia de IA pura e joga em cima do seu Architect Expert.",
+    stack:["Bicep / Terraform","Private Endpoints","Managed Identity","RBAC"] },
+  { n:"04", badge:"D5 · D2", title:"Pipeline de extração de documentos", bonus:false,
+    desc:"Document Intelligence + Content Understanding transformando PDFs/contratos em markdown estruturado que alimenta um RAG.",
+    why:"Conecta extração a RAG — caso de uso campeão em empresas e direto no seu mundo de RFPs.",
+    stack:["Document Intelligence","Content Understanding","Python"] },
+  { n:"05", badge:"D3 · D4", title:"Assistente multimodal (visão + fala)", bonus:false,
+    desc:"Analisa imagens/OCR e conversa por voz — speech-to-text e text-to-speech como modalidade do agente.",
+    why:"Fecha os domínios menores (visão e texto/fala) num único projeto coeso.",
+    stack:["Vision","OCR","Speech (STT/TTS)","Python"] },
+  { n:"06", badge:"BÔNUS · D1·D2", title:"Camada de avaliação e observabilidade", bonus:true,
+    desc:"Evaluators de groundedness, relevância e segurança + detecção de fabricações, trace logging e dashboard de custo/governança.",
+    why:"Quase ninguém faz, e é o que separa 'demo' de 'produção'. Casa com sua cabeça de operações.",
+    stack:["Evaluators","Trace logging","Azure Monitor","Python"] },
+  { n:"07", badge:"BÔNUS · capstone", title:"Agente de suporte de TI Azure", bonus:true,
+    desc:"Une tudo: RAG sobre documentação Azure + ferramentas que checam status de recursos + segurança + avaliação contínua.",
+    why:"Capstone que cobre todos os domínios e resolve um problema real da I-Systems. O melhor item do portfólio.",
+    stack:["RAG","Agentes","IaC","Eval","Azure SDK"] }
+];
+
+// ---------- RENDER PLANO ----------
+const planEl = document.getElementById('plan');
+PLAN.forEach(w => {
+  const week = document.createElement('div');
+  week.className = 'week';
+  week.dataset.week = w.n;
+  const tagsHtml = w.tags.map(t => {
+    const isProj = /projeto|exame|todos/i.test(t);
+    return `<span class="dtag ${isProj?'proj':''}">${t}</span>`;
+  }).join('');
+  const tasksHtml = w.tasks.map((t,i) => `
+    <li class="task" role="listitem">
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;width:100%">
+        <input type="checkbox" data-id="w${w.n}t${i}">
+        <span>${t}</span>
+      </label>
+    </li>`).join('');
+  week.innerHTML = `
+    <div class="week-rail">
+      <span class="wn">SEMANA</span>
+      <span class="wnum">${String(w.n).padStart(2,'0')}</span>
+    </div>
+    <div class="week-body">
+      <div class="focus">${w.focus}</div>
+      <h3>${w.title}</h3>
+      <div class="dom-tags">${tagsHtml}</div>
+      <ul class="tasks">${tasksHtml}</ul>
+    </div>`;
+  planEl.appendChild(week);
+});
+
+// ---------- RENDER PROJETOS ----------
+const grid = document.getElementById('projGrid');
+PROJECTS.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'pcard' + (p.bonus ? ' bonus' : '');
+  card.innerHTML = `
+    <div class="pn">PROJETO ${p.n}<span class="badge">${p.badge}</span></div>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="why">${p.why}</div>
+    <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>`;
+  grid.appendChild(card);
+});
+
+// ---------- PROGRESSO (localStorage) ----------
+const STORE = 'ai103_progress_v1';
+const fill = document.getElementById('gaugeFill');
+const pctEl = document.getElementById('gaugePct');
+const countEl = document.getElementById('gaugeCount');
+const CIRC = 351.86;
+const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+
+function load(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(STORE)) || {}; }catch(e){}
+  boxes.forEach(b => { if(saved[b.dataset.id]) b.checked = true; });
+}
+function save(){
+  const data = {};
+  boxes.forEach(b => { if(b.checked) data[b.dataset.id] = 1; });
+  try{ localStorage.setItem(STORE, JSON.stringify(data)); }catch(e){}
+}
+function refresh(){
+  const done = boxes.filter(b=>b.checked).length;
+  const total = boxes.length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  pctEl.textContent = pct + '%';
+  countEl.textContent = done + ' / ' + total;
+  fill.style.strokeDashoffset = CIRC - (CIRC*pct/100);
+  document.querySelectorAll('.week').forEach(wk => {
+    const ins = wk.querySelectorAll('input[type="checkbox"]');
+    const all = ins.length && Array.from(ins).every(i=>i.checked);
+    wk.classList.toggle('done', all);
+  });
+}
+boxes.forEach(b => b.addEventListener('change', () => { save(); refresh(); }));
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(confirm('Zerar todo o progresso registrado neste navegador?')){
+    boxes.forEach(b => b.checked = false);
+    save(); refresh();
+  }
+});
+load(); refresh();
+</script>
+</body>
+</html>
