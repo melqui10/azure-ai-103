@@ -6,6 +6,7 @@ da pasta** e ele lê o `CLAUDE.md` para te guiar no **modo professor** (explica
 antes de fazer; você escreve o código; ele revisa).
 
 Plano completo (mercado, domínios, cronograma): `../ai-103-plano.html`.
+Novo por aqui ou voltou sem lembrar do fluxo? Comece pelo `../COMECE-AQUI.md`.
 
 ## Como usar
 1. `cd` na pasta do projeto (ex.: `01-rag-corporativo/`).
