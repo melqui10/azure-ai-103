@@ -1,0 +1,39 @@
+# Segredos e ambiente
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+local.settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Azure / IaC
+.azure/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Saídas locais de labs
+*.log
+out/
+dist/
+tmp/
